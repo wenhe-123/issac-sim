@@ -10,7 +10,7 @@
 
 This project provides a set of reinforcement learning environments for Unitree robots, built on top of [IsaacLab](https://github.com/isaac-sim/IsaacLab).
 
-Currently supports Unitree **Go2**, **H1** and **G1-29dof** robots.
+Currently supports Unitree **Go2**, **Go2W** (wheel-legged), **H1** and **G1-29dof** robots.
 
 <div align="center">
 
@@ -83,6 +83,12 @@ Currently supports Unitree **Go2**, **H1** and **G1-29dof** robots.
     ./unitree_rl_lab.sh -p --task Unitree-G1-29dof-Velocity # support for autocomplete task-name
     # same as
     python scripts/rsl_rl/play.py --task Unitree-G1-29dof-Velocity
+    ```
+  - Go2W wheel-legged velocity task. It needs `Go2W/usd/go2w.usd` from unitree_model. Legs take joint-position actions and the four `*_foot_joint` wheels take joint-velocity actions, which is the layout `deploy/robots/go2w` expects. Logs go to `logs/rsl_rl/unitree_go2w_velocity`, the folder the Go2W deploy config reads.
+
+    ```bash
+    python scripts/rsl_rl/train.py --headless --task Unitree-Go2W-Velocity
+    python scripts/rsl_rl/play.py --task Unitree-Go2W-Velocity
     ```
 
 ## Deploy

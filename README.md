@@ -43,6 +43,6 @@ cd isaaclab
 | 路径 | 内容 |
 | --- | --- |
 | `unitree_rl_lab/` | Unitree 训练与部署代码。G1 速度任务可在 Newton 和 PhysX 之间切换 |
-| `unitree_model/` | 代码调用的 G1 29dof USD。Go2、H1、Go2W 的模型不在这份下载里 |
+| `unitree_model/` | 训练用的 G1 29dof 和 Go2W USD |
 
 `unitree_model` 和 `unitree_rl_lab` 是同级目录。`UNITREE_MODEL_DIR` 默认指向这个位置，也可以用同名环境变量覆盖。
