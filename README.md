@@ -36,4 +36,13 @@ cd isaaclab
 
 6.2.0.0 通过 uv 装在 `/home/duanwh/env_isaaclab`，包本体约 18GB，其中 28 个文件超过 100MB。安装命令和路径见 `manifest/isaacsim-6.2.0.0.txt`。二进制安装包留在虚拟环境里，不进入本仓库。
 
-`/home/duanwh/sim2sim` 是 Unitree 的另一套代码和日志，不是这次的官方下载，未纳入。
+## Unitree RL Lab
+
+这个分支在 Isaac Lab 3.0.0 旁边放了适配 Isaac Sim 6.2 / Isaac Lab 3 的 Unitree 训练代码，以及训练实际加载的 G1 模型。日志、视频和 checkpoint 没有放进来。
+
+| 路径 | 内容 |
+| --- | --- |
+| `unitree_rl_lab/` | Unitree 训练与部署代码。G1 速度任务可在 Newton 和 PhysX 之间切换 |
+| `unitree_model/` | 代码调用的 G1 29dof USD。Go2、H1、Go2W 的模型不在这份下载里 |
+
+`unitree_model` 和 `unitree_rl_lab` 是同级目录。`UNITREE_MODEL_DIR` 默认指向这个位置，也可以用同名环境变量覆盖。
