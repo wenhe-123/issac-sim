@@ -1,12 +1,11 @@
 # issac-sim
 
-如果本机已经装好 **Isaac Sim 6.2** 和 **Isaac Lab 3.0**，安装 Isaac Sim / Lab 的步骤在 [`env-config`](https://github.com/wenhe-123/issac-sim/tree/env-config) 分支。
+如果本机已经装好 **Isaac Sim 6.2** 和 **Isaac Lab 3.0**，安装 Isaac Sim / Lab 的步骤在 [`env-config`](https://github.com/wenhe-123/issac-sim/tree/env-config) 分支。还没有环境时，先做文末的「安装 Isaac Sim / Isaac Lab」，再回到这里。
 
 ## 代码结构
 
 ```text
 issac-sim/
-├── manifest/                 # Isaac Sim 6.2 安装说明
 ├── unitree_model/            # 训练用的机器人 USD（与 unitree_rl_lab 同级）
 │   ├── G1/29dof/...          # G1 人形
 │   └── Go2W/...              # Go2W 四足轮式
@@ -34,7 +33,7 @@ export UNITREE_MODEL_DIR=/path/to/unitree_model
 
 ## 准备环境
 
-1. 本机已有可用的 Isaac Sim / Isaac Lab Python 环境（例如 `env_isaaclab`）。
+1. 本机已有可用的 Isaac Sim / Isaac Lab Python 环境（例如 `env_isaaclab`）。没有的话先看文末。
 2. Clone 本仓库：
 
 ```bash
@@ -42,10 +41,10 @@ git clone https://github.com/wenhe-123/issac-sim.git
 cd issac-sim
 ```
 
-3. 安装 Unitree 训练包（可编辑安装）：
+3. 安装 Unitree 训练包（可编辑安装）。先激活装好 Isaac Lab 的 conda 环境，`unitree_rl_lab.sh` 依赖 `CONDA_PREFIX`：
 
 ```bash
-# 先激活你装好 Isaac Lab 的环境
+conda activate env_isaaclab
 cd unitree_rl_lab
 ./unitree_rl_lab.sh -i
 # 或：pip install -e source/unitree_rl_lab
@@ -79,7 +78,7 @@ python scripts/rsl_rl/train.py --headless --task Unitree-Go2W-Velocity
 python scripts/rsl_rl/train.py --headless --task Unitree-H1-Velocity
 ```
 
-也可用脚本封装（支持任务名补全）：
+也可用脚本封装（支持任务名补全，`-t` 会加上 `--headless`）：
 
 ```bash
 ./unitree_rl_lab.sh -t --task Unitree-Go2W-Velocity
@@ -121,16 +120,46 @@ python scripts/rsl_rl/play.py --task Unitree-Go2W-Velocity \
 
 回放成功后，同一次运行目录下还会导出 `exported/policy.onnx` 和 `params/deploy.yaml`，可供后续部署使用。
 
-## 本仓库里其它内容（可选）
+## 安装 Isaac Sim / Isaac Lab
 
-| 路径 | 内容 |
-| --- | --- |
-| `isaaclab/` | Isaac Lab **3.0.0** 源码备份；本机已有 Lab 时可忽略 |
-| `manifest/isaacsim-6.2.0.0.txt` | Isaac Sim **6.2.0.0** 的版本与安装命令记录 |
+二选一。完整的 conda 顺序在 [`env-config`](https://github.com/wenhe-123/issac-sim/tree/env-config) 分支。仓库里的 `isaaclab/` 是 Isaac Lab 3.0.0 源码备份，本机已经装过 Lab 时可以不看。
 
-若要从这份备份安装 Lab：
+### 官网下载
+
+Isaac Sim 大约 18GB，下载时间会比较长，中途不要中断。
 
 ```bash
-cd isaaclab
+conda create -n env_isaaclab python=3.12 -y
+conda activate env_isaaclab
+python -m pip install -U pip
+python -m pip install "isaacsim[all,extscache]==6.2.0.0" \
+  --extra-index-url https://pypi.nvidia.com
+python -m pip install -U torch==2.11.0 torchvision==0.26.0 \
+  --index-url https://download.pytorch.org/whl/cu130
+```
+
+Isaac Lab 3.0.0：
+
+```bash
+curl -fL --retry 5 -o IsaacLab-3.0.0.tar.gz \
+  https://github.com/isaac-sim/IsaacLab/archive/refs/tags/v3.0.0.tar.gz
+tar -xzf IsaacLab-3.0.0.tar.gz
+cd IsaacLab-3.0.0
 ./isaaclab.sh -i core
+```
+
+### 公司内网直接传
+
+已经下好的人把 conda 环境和 Isaac Lab 源码传给需要的人，对方不用再走官网。两台机器要能互相 SSH。
+
+```bash
+rsync -aH --info=progress2 "$HOME/env_isaaclab/" 用户名@对方机器:~/env_isaaclab/
+rsync -aH --info=progress2 "$HOME/IsaacLab/" 用户名@对方机器:~/IsaacLab/
+```
+
+对方收到后激活环境，再回到上面的「准备环境」安装 `unitree_rl_lab`：
+
+```bash
+conda activate env_isaaclab
+cd ~/IsaacLab && ./isaaclab.sh -i core
 ```
