@@ -1,7 +1,5 @@
 # issac-sim
 
-如果本机已经装好 **Isaac Sim 6.2** 和 **Isaac Lab 3.0**，安装 Isaac Sim / Lab 的步骤在 [`env-config`](https://github.com/wenhe-123/issac-sim/tree/env-config) 分支。还没有环境时，先做文末的「安装 Isaac Sim / Isaac Lab」，再回到这里。
-
 ## 代码结构
 
 ```text
@@ -33,7 +31,7 @@ export UNITREE_MODEL_DIR=/path/to/unitree_model
 
 ## 准备环境
 
-1. 本机已有可用的 Isaac Sim / Isaac Lab Python 环境（例如 `env_isaaclab`）。没有的话先看文末。
+1. 本机已有可用的 Isaac Sim / Isaac Lab Python 环境。没有的话先看文末。
 2. Clone 本仓库：
 
 ```bash
@@ -78,19 +76,11 @@ python scripts/rsl_rl/train.py --headless --task Unitree-Go2W-Velocity
 python scripts/rsl_rl/train.py --headless --task Unitree-H1-Velocity
 ```
 
-也可用脚本封装（支持任务名补全，`-t` 会加上 `--headless`）：
-
-```bash
-./unitree_rl_lab.sh -t --task Unitree-Go2W-Velocity
-```
-
 日志与 checkpoint 写在：
 
 ```text
 unitree_rl_lab/logs/rsl_rl/<experiment_name>/
 ```
-
-例如 Go2W 对应 `logs/rsl_rl/unitree_go2w_velocity/`，与 `deploy/robots/go2w` 里配置的策略目录一致。
 
 ## 回放（仿真可视化 / 录视频）
 
