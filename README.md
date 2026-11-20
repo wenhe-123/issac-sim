@@ -16,10 +16,10 @@ sudo apt install -y cmake build-essential
 终端里执行 `conda --version` 能看到版本号，就跳过这一节。
 
 ```bash
-curl -fsSL -o "$HOME/Miniconda3.sh" https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
-bash "$HOME/Miniconda3.sh" -b -p "$HOME/miniconda3"
-rm -f "$HOME/Miniconda3.sh"
-source "$HOME/miniconda3/etc/profile.d/conda.sh"
+curl -fL --retry 5 -o "$HOME/Anaconda3.sh" https://repo.anaconda.com/archive/Anaconda3-2026.07-1-Linux-x86_64.sh
+bash "$HOME/Anaconda3.sh" -b -p "$HOME/anaconda3"
+rm -f "$HOME/Anaconda3.sh"
+source "$HOME/anaconda3/etc/profile.d/conda.sh"
 conda init bash
 conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
 conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
@@ -27,12 +27,12 @@ hash -r
 conda --version
 ```
 
-`-b` 表示不进入交互安装，装到 `$HOME/miniconda3`。`conda init bash` 写入 `~/.bashrc`，之后新开的终端可以直接用 `conda`。当前这个终端靠 `source .../conda.sh` 马上生效。
+安装包大约 1.2GB，下载需要一些时间。`-b` 表示不进入交互安装，装到 `$HOME/anaconda3`。`conda init bash` 写入 `~/.bashrc`，之后新开的终端可以直接用 `conda`。当前这个终端靠 `source .../conda.sh` 马上生效。
 
 如果后面提示找不到 `conda`，再执行一次：
 
 ```bash
-source "$HOME/miniconda3/etc/profile.d/conda.sh"
+source "$HOME/anaconda3/etc/profile.d/conda.sh"
 ```
 
 ## 3. 创建环境并安装 PyTorch
