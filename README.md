@@ -112,7 +112,7 @@ python scripts/rsl_rl/play.py --task Unitree-Go2W-Velocity \
 
 ## 安装 Isaac Sim / Isaac Lab
 
-二选一。完整的 conda 顺序在 [`env-config`](https://github.com/wenhe-123/issac-sim/tree/env-config) 分支。仓库里的 `isaaclab/` 是 Isaac Lab 3.0.0 源码备份，本机已经装过 Lab 时可以不看。
+二选一。完整的 conda 顺序，以及 Isaac Lab 3.0.0 源码备份，都在 [`env-config`](https://github.com/wenhe-123/issac-sim/tree/env-config) 分支（`isaaclab/`）。本机已有 Lab 时可直接看上面的「准备环境」。
 
 ### 官网下载
 
