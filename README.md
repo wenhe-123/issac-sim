@@ -1,14 +1,11 @@
 # issac-sim
 
-如果本机已经装好 **Isaac Sim 6.2** 和 **Isaac Lab 3.0**，可以直接 clone 本仓库（默认 `main`），用里面的 Unitree 开源训练代码对机器人做强化学习训练和回放。从零安装 Isaac Sim / Lab 的步骤在 [`env-config`](https://github.com/wenhe-123/issac-sim/tree/env-config) 分支。
-
-本仓库在官方 Isaac Lab 备份旁边，放了适配 Lab 3 的 [unitree_rl_lab](https://github.com/unitreerobotics/unitree_rl_lab) 端口，以及训练实际加载的机器人 USD。日志、视频、checkpoint 没有上传。
+如果本机已经装好 **Isaac Sim 6.2** 和 **Isaac Lab 3.0**，安装 Isaac Sim / Lab 的步骤在 [`env-config`](https://github.com/wenhe-123/issac-sim/tree/env-config) 分支。
 
 ## 代码结构
 
 ```text
 issac-sim/
-├── isaaclab/                 # Isaac Lab 3.0.0 源码备份（可选，本机已有 Lab 时可不用）
 ├── manifest/                 # Isaac Sim 6.2 安装说明
 ├── unitree_model/            # 训练用的机器人 USD（与 unitree_rl_lab 同级）
 │   ├── G1/29dof/...          # G1 人形
