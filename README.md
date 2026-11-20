@@ -2,8 +2,7 @@
 
 系统要求：Ubuntu 22.04 或更新的 x86_64、至少 32GB 内存、16GB 显存、NVIDIA 驱动 `580.65.06` 或更新。
 
-下面的命令都假设你已经在 `issac-sim` 根目录。新开了终端的话，先 `cd` 回到这个目录再继续。
-
+以下命令默认在`issac-sim` 根目录。
 ## 1. 安装编译工具
 
 ```bash
@@ -12,8 +11,6 @@ sudo apt install -y cmake build-essential
 ```
 
 ## 2. 安装 conda
-
-终端里执行 `conda --version` 能看到版本号，就跳过这一节。
 
 ```bash
 curl -fL --retry 5 -o "$HOME/Anaconda3.sh" https://repo.anaconda.com/archive/Anaconda3-2026.07-1-Linux-x86_64.sh
@@ -25,14 +22,6 @@ conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/ma
 conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
 hash -r
 conda --version
-```
-
-安装包大约 1.2GB，下载需要一些时间。`-b` 表示不进入交互安装，装到 `$HOME/anaconda3`。`conda init bash` 写入 `~/.bashrc`，之后新开的终端可以直接用 `conda`。当前这个终端靠 `source .../conda.sh` 马上生效。
-
-如果后面提示找不到 `conda`，再执行一次：
-
-```bash
-source "$HOME/anaconda3/etc/profile.d/conda.sh"
 ```
 
 ## 3. 创建环境并安装 PyTorch
@@ -48,15 +37,13 @@ python -m pip install -U torch==2.11.0 torchvision==0.26.0 \
 python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'
 ```
 
-最后一行应是 `2.11.0+cu130 True`。如果是 `False`，先把驱动或 PyTorch 装好再往下做。
+最后一行应是 `2.11.0+cu130 True`。
 
-## 4. 取得 Isaac Sim 和 Isaac Lab
+## 4. 下载 Isaac Sim 和 Isaac Lab
 
 ### 官网下载
 
-下载量大约 18GB，时间会比较长，中途不要中断。下面两条都在 `issac-sim` 根目录执行。
-
-Isaac Sim 会直接装进已经激活的 `env_isaaclab`：
+下载量大约 18GB，时间会比较长，中途不要中断。
 
 ```bash
 conda activate env_isaaclab
@@ -75,11 +62,15 @@ mv IsaacLab-3.0.0 isaaclab
 
 走官网下载时，Isaac Sim 已经在 conda 环境里，直接做第 5 步。
 
-### 让 wenhe 用飞书传
+### 公司内网用 SSH 传
 
-也可以联系 wenhe，让他把已经下好的文件用飞书发过来。收到后放进当前这个 `issac-sim` 目录，目录里应有 `vendor/site-packages/isaacsim` 和 `isaaclab/`。
+可以一次把整个 `issac-sim` 传过去。这个目录里已经有 Isaac Sim（`vendor/`）和 Isaac Lab（`isaaclab/`）。用 MobaXterm SSH 连上已有文件的服务器，在终端执行：
 
-然后仍停在 `issac-sim` 根目录，把 Isaac Sim 接到环境里。这里不需要再 `cd`：
+```bash
+rsync -aH --info=progress2 源目录/issac-sim/ name@xxx.xx.x.xxx:目标目录/issac-sim/
+```
+
+进入 `issac-sim` 根目录，把 Isaac Sim 接到环境里：
 
 ```bash
 conda activate env_isaaclab
@@ -97,7 +88,7 @@ python -c 'import isaacsim,inspect,os; print(os.path.dirname(inspect.getfile(isa
 
 ## 5. 安装 Isaac Lab
 
-环境保持激活。从 `issac-sim` 根目录进入旁边的 `isaaclab`：
+环境保持激活。进入 `isaaclab`目录：
 
 ```bash
 conda activate env_isaaclab
