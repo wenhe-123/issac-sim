@@ -17,7 +17,9 @@ robot_lab/
 │       │   │       ├── wheeled/        # Go2W、B2W、M20、Tita 等
 │       │   │       └── humanoid/       # G1、H1、GR1、T1 等
 │       │   └── beyondmimic/            # G1 动作跟踪
-│       └── direct/g1_amp/              # G1 AMP 跳舞（Direct）
+│       └── direct/
+│           ├── g1_amp/                 # G1 AMP 跳舞（Direct）
+│           └── go2_gym/                # unitree_rl_gym Go2 平地速度跟踪（Direct）
 ├── scripts/reinforcement_learning/     # train.py / play.py，转发到 isaaclab CLI
 └── logs/                               # 训练日志与 checkpoint（运行后生成）
 ```
@@ -27,6 +29,7 @@ robot_lab/
 - `RobotLab-Isaac-Velocity-Flat-Unitree-Go2-v0`
 - `RobotLab-Isaac-Velocity-Rough-Unitree-Go2-v0`
 - `RobotLab-Isaac-Velocity-Rough-Unitree-Go2W-v0`
+- `RobotLab-UnitreeGym-Velocity-Flat-Go2-Direct-v0`（unitree_rl_gym Go2，Direct）
 - `RobotLab-Isaac-Velocity-Rough-Unitree-G1-v0`
 - `RobotLab-Isaac-BeyondMimic-Flat-Unitree-G1-v0`
 - `RobotLab-Isaac-G1-AMP-Dance-Direct-v0`
@@ -90,6 +93,11 @@ UV_PROJECT_ENVIRONMENT=.venv-isaacsim uv run --extra isaacsim isaaclab train \
   --rl_library rsl_rl \
   --task RobotLab-Isaac-Velocity-Rough-Unitree-G1-v0 \
   --viz none physics=isaacsim_physx
+
+# unitree_rl_gym Go2 Direct 平地速度跟踪（环境内写死 PhysX，类似 g1_amp）
+python scripts/reinforcement_learning/train.py \
+  --task RobotLab-UnitreeGym-Velocity-Flat-Go2-Direct-v0 \
+  --rl_library rsl_rl --viz none
 ```
 
 兼容入口（内部转到同一套 CLI）：
@@ -110,6 +118,12 @@ BeyondMimic、G1 AMP 的环境配置里写死了 PhysX，训练时加 `--extra i
 ## 回放（仿真可视化 / 录视频）
 
 ```bash
+# unitree_rl_gym Go2 Direct 回放
+python scripts/reinforcement_learning/play.py \
+  --task RobotLab-UnitreeGym-Velocity-Flat-Go2-Direct-Play-v0 \
+  --rl_library rsl_rl --checkpoint latest --num_envs 4 \
+  --viz none
+
 # Newton 可视化
 uv run --extra importers isaaclab play --rl_library rsl_rl \
   --task RobotLab-Isaac-Velocity-Flat-Unitree-Go2-v0 \
