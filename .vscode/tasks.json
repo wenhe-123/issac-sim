@@ -1,0 +1,15 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "setup_python_env",
+            "type": "shell",
+            "command": "uv run --extra importers isaaclab --editor"
+        },
+        {
+            "label": "run_formatter",
+            "type": "shell",
+            "command": "uv run pre-commit run --all-files"
+        }
+    ]
+}
