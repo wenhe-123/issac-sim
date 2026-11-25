@@ -1,6 +1,3 @@
-# Copyright (c) 2024-2026 Ziqi Fan
-# SPDX-License-Identifier: Apache-2.0
-
 """Direct Go2 locomotion env matching unitree_rl_gym ``LeggedRobot`` + ``GO2RoughCfg``."""
 
 from __future__ import annotations

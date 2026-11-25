@@ -1,6 +1,3 @@
-# Copyright (c) 2024-2026 Ziqi Fan
-# SPDX-License-Identifier: Apache-2.0
-
 """Direct Go2 flat locomotion ported from unitree_rl_gym ``go2``."""
 
 import gymnasium as gym

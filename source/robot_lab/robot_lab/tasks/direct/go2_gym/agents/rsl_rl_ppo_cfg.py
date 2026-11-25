@@ -1,6 +1,3 @@
-# Copyright (c) 2024-2026 Ziqi Fan
-# SPDX-License-Identifier: Apache-2.0
-
 """PPO runner matching unitree_rl_gym ``GO2RoughCfgPPO``."""
 
 from isaaclab.utils import configclass
