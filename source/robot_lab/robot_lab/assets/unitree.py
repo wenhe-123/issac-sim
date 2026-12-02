@@ -664,7 +664,13 @@ UNITREE_GO2_GYM_CFG = ArticulationCfg(
     spawn=sim_utils.UrdfFileCfg(
         fix_base=False,
         merge_fixed_joints=True,
-        asset_path=f"{ROBOT_LAB_ASSETS_DIR}/Robots/unitree/go2_gym/urdf/go2.urdf",
+        asset_path=f"{ROBOT_LAB_ASSETS_DIR}/Robots/unitree/go2_description/urdf/go2_description.urdf",
+        ros_package_paths=[
+            {
+                "name": "go2_description",
+                "path": f"{ROBOT_LAB_ASSETS_DIR}/Robots/unitree/go2_description",
+            }
+        ],
         activate_contact_sensors=True,
         rigid_props=PhysxRigidBodyCfg(
             disable_gravity=False,

@@ -172,7 +172,12 @@ class Go2GymEnv(DirectRLEnv):
         joint_vel = self._robot.data.default_joint_vel.torch[env_ids]
         default_root_pose = self._robot.data.default_root_pose.torch[env_ids]
         default_root_vel = self._robot.data.default_root_vel.torch[env_ids]
-        default_root_pose[:, :3] += self._terrain.env_origins[env_ids]
+        # Default cfg z=0.42 leaves the feet ~10 cm above the surface (they reach 0.322 m
+        # below the base in this pose), so the robot drops at reset. Plant the lowest foot.
+        origins = self._terrain.env_origins[env_ids]
+        default_root_pose[:, 0] = origins[:, 0]
+        default_root_pose[:, 1] = origins[:, 1]
+        default_root_pose[:, 2] = origins[:, 2] + 0.322
         self._robot.write_root_pose_to_sim_index(root_pose=default_root_pose, env_ids=env_ids)
         self._robot.write_root_velocity_to_sim_index(root_velocity=default_root_vel, env_ids=env_ids)
         self._robot.write_joint_position_to_sim_index(position=joint_pos, env_ids=env_ids)

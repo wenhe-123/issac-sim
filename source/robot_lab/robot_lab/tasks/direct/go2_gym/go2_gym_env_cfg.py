@@ -1,6 +1,8 @@
-"""Direct Go2 flat env cfg ported from unitree_rl_gym ``GO2RoughCfg`` (plane terrain)."""
+"""Direct Go2 env cfg on Opportunity landing-site mesh (unitree_rl_gym recipe)."""
 
 from __future__ import annotations
+
+from pathlib import Path
 
 from isaaclab_physx.physics import PhysxCfg
 
@@ -13,10 +15,19 @@ from isaaclab.managers import SceneEntityCfg
 from isaaclab.scene import InteractiveSceneCfg
 from isaaclab.sensors import ContactSensorCfg
 from isaaclab.sim import SimulationCfg
-from isaaclab.terrains import TerrainImporterCfg
 from isaaclab.utils import configclass, replace
+from isaaclab.utils.assets import ISAAC_NUCLEUS_DIR
+from isaaclab_visualizers.kit import KitVisualizerCfg
 
 from robot_lab.assets.unitree import UNITREE_GO2_GYM_CFG
+
+from .mesh_terrain import MeshTerrainImporterCfg
+
+# Repo path uses a trailing space in the directory name: ``source/terrian /``.
+# go2_gym_env_cfg.py → …/tasks/direct/go2_gym → parents[5] == ``<repo>/source``.
+_OPPORTUNITY_STL = str(
+    (Path(__file__).resolve().parents[5] / "terrian " / "opportunity_landing_site.stl").resolve()
+)
 
 
 @configclass
@@ -38,11 +49,15 @@ class EventCfg:
 
 @configclass
 class Go2GymSceneCfg(InteractiveSceneCfg):
-    """Flat plane scene with Go2 and contact sensing."""
+    """Opportunity landing-site mesh with Go2 and contact sensing."""
 
-    terrain = TerrainImporterCfg(
+    # STL is rebuilt with height vertex colors (visual_material=None keeps them).
+    # The USD import is pure-white OmniPBR and washes the play camera out.
+    terrain = MeshTerrainImporterCfg(
         prim_path="/World/ground",
-        terrain_type="plane",
+        terrain_type="usd",
+        usd_path=_OPPORTUNITY_STL,
+        terrain_generator=None,
         collision_group=-1,
         physics_material=sim_utils.RigidBodyMaterialCfg(
             friction_combine_mode="multiply",
@@ -51,7 +66,10 @@ class Go2GymSceneCfg(InteractiveSceneCfg):
             dynamic_friction=1.0,
             restitution=0.0,
         ),
+        visual_material=None,
         debug_vis=False,
+        mesh_scale=0.2,
+        height_exaggerate=1.0,
     )
     robot = replace(UNITREE_GO2_GYM_CFG, prim_path="{ENV_REGEX_NS}/Robot")
     contact_sensor = ContactSensorCfg(
@@ -60,14 +78,18 @@ class Go2GymSceneCfg(InteractiveSceneCfg):
         update_period=0.005,
         track_air_time=True,
     )
-    light = AssetBaseCfg(
-        prim_path="/World/Light", spawn=sim_utils.DomeLightCfg(intensity=2000.0, color=(0.75, 0.75, 0.75))
+    sky_light = AssetBaseCfg(
+        prim_path="/World/skyLight",
+        spawn=sim_utils.DomeLightCfg(
+            intensity=750.0,
+            texture_file=f"{ISAAC_NUCLEUS_DIR}/Materials/Textures/Skies/PolyHaven/kloofendal_43d_clear_puresky_4k.hdr",
+        ),
     )
 
 
 @configclass
 class Go2GymFlatEnvCfg(DirectRLEnvCfg):
-    """unitree_rl_gym Go2 locomotion on a plane, as a DirectRLEnv."""
+    """unitree_rl_gym Go2 locomotion on the Opportunity landing-site mesh."""
 
     # env timing — gym: dt=0.005, decimation=4 → 50 Hz policy
     episode_length_s = 20.0
@@ -83,7 +105,6 @@ class Go2GymFlatEnvCfg(DirectRLEnvCfg):
     dof_pos_obs_scale = 1.0
     dof_vel_obs_scale = 0.05
 
-    # simulation
     sim: SimulationCfg = SimulationCfg(
         dt=0.005,
         render_interval=decimation,
@@ -98,10 +119,23 @@ class Go2GymFlatEnvCfg(DirectRLEnvCfg):
             dynamic_friction=1.0,
             restitution=0.0,
         ),
+        # Must be in visualizer_cfgs (not only default_visualizer_cfg) or --video has no kit stream.
+        visualizer_cfgs=[
+            KitVisualizerCfg(
+                headless=True,
+                # Side view, near body height, so the full silhouette stays in frame.
+                eye=(0.15, -2.2, 0.42),
+                lookat=(0.0, 0.0, 0.18),
+                origin_type="asset",
+                origin_track_path="robot",
+                origin_env_index=0,
+                background_color=(0.45, 0.55, 0.70),
+            )
+        ],
     )
 
-    # scene
-    scene: Go2GymSceneCfg = Go2GymSceneCfg(num_envs=4096, env_spacing=4.0, replicate_physics=True)
+    # 1/5-scale DEM is ~150x110 m. Spacing 2 m keeps the 2048-env grid on the mesh.
+    scene: Go2GymSceneCfg = Go2GymSceneCfg(num_envs=2048, env_spacing=2.0, replicate_physics=True)
 
     # events
     events: EventCfg = EventCfg()
@@ -129,4 +163,4 @@ class Go2GymFlatEnvCfg(DirectRLEnvCfg):
 class Go2GymFlatEnvCfg_PLAY(Go2GymFlatEnvCfg):
     """Fewer envs for play / video."""
 
-    scene: Go2GymSceneCfg = Go2GymSceneCfg(num_envs=50, env_spacing=2.5, replicate_physics=True)
+    scene: Go2GymSceneCfg = Go2GymSceneCfg(num_envs=16, env_spacing=2.0, replicate_physics=True)
