@@ -1,6 +1,6 @@
 # issac-sim
 
-本分支 `robot_lab` 是 Isaac Lab 3.0 的外部 RL 扩展，上游为 [fan-ziqi/robot_lab](https://github.com/fan-ziqi/robot_lab)。速度跟踪任务默认用 Newton MJWarp；BeyondMimic 和 G1 AMP 使用 PhysX。
+本分支记录将 [robot_lab](https://github.com/fan-ziqi/robot_lab) 作为迁移框架。
 
 ## 代码结构
 
