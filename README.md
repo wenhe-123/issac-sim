@@ -1,5 +1,7 @@
 # issac-sim
 
+main 记录将 [unitree_rl_lab](https://github.com/unitreerobotics/unitree_rl_lab) 迁移到更新版本的 Sim（6.2.0）+ Lab（3.0）环境中。
+
 ## 代码结构
 
 ```text
